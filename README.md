@@ -279,95 +279,76 @@ These commands depend on the service names and definitions in the Compose file. 
 
 ### Prerequisites
 
-Install the following tools before setting up the application:
+- **Java 21 (JDK)**
+- **Maven 3.8+**
+- **Node.js 18+ & npm**
+- **Docker** (for MySQL, RabbitMQ, and optional OpenTelemetry/Grafana)
 
-- Git
-- Java JDK compatible with the backend
-- Maven
-- Node.js and npm compatible with the Angular project
-- Docker Desktop and Docker Compose, if running containers
-- MySQL and RabbitMQ, locally or through containers
-- An IDE such as VS Code or Eclipse
+### 1. Start Infrastructure (MySQL, RabbitMQ, OpenTelemetry)
 
-Check the installed versions:
+Start MySQL (`3307`), RabbitMQ (`5672` / `15672`), and optionally Grafana LGTM (`3001` / `4317` / `4318`):
 
 ```bash
-git --version
-java -version
-mvn -version
-node -v
-npm -v
-docker --version
-docker compose version
+# MySQL (port 3307, root password: BOOMI)
+docker run -d --name airlink-mysql -p 3307:3306 -e MYSQL_ROOT_PASSWORD=BOOMI mysql:8.0 --default-authentication-plugin=mysql_native_password
+
+# RabbitMQ (AMQP 5672, Management UI 15672)
+docker run -d --name airlink-rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
+
+# Optional: OpenTelemetry + Grafana + Loki + Tempo + Prometheus (UI on port 3001)
+docker run -d --name otel-lgtm -p 3001:3000 -p 4317:4317 -p 4318:4318 grafana/otel-lgtm:latest
 ```
 
-### 1. Clone the Repository
+*(If containers already exist, run `docker start airlink-mysql airlink-rabbitmq otel-lgtm`.)*
+
+### 2. Configure Host IP & Environment
+
+1. Update `.env` in the repository root with your host IP and allowed CORS origins:
+   ```env
+   APP_HOST=192.168.1.14
+   CORS_ALLOWED_ORIGINS=http://localhost:4200,http://192.168.1.14:4200
+   ```
+2. Update `src/environments/environment.ts` (and `environment.prod.ts`) if your IP differs from `192.168.1.14`.
+
+### 3. Build All Backend Microservices
+
+Each microservice has its own `pom.xml`:
 
 ```bash
-git clone https://github.com/moulimds/flight-booking-system.git
-cd flight-booking-system
+for d in eureka-server api-gateway auth-service flight-service booking-service fare-service seat-service payment-service invoice-service checkin-service profile-service notification-service flight-tracking-service; do
+  mvn -f "$d/pom.xml" -DskipTests package -q
+done
 ```
 
-### 2. Install Frontend Dependencies
+### 4. Start All Backend Services
 
-The Angular configuration and npm package files are located at the repository root.
+Download `opentelemetry-javaagent.jar` (if not already present) and run the restart script:
+
+```bash
+curl -L -o opentelemetry-javaagent.jar \
+  https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/latest/download/opentelemetry-javaagent.jar
+
+read -s -p "DB password: " SPRING_DATASOURCE_PASSWORD; export SPRING_DATASOURCE_PASSWORD
+./restart-with-otel.sh
+```
+
+> Enter `BOOMI` when prompted for the DB password. Logs are written to `logs/<service>.log`.
+
+### 5. Install & Start the Angular Frontend
 
 ```bash
 npm install
+npx ng serve --host 192.168.1.14 --port 4200
 ```
 
-### 3. Run the Angular Frontend
+### 6. Access the Application
 
-```bash
-npx ng serve
-```
-
-Open the local address displayed in the terminal. The default Angular development address is usually:
-
-`http://localhost:4200`
-
-### 4. Configure the Backend
-
-Before launching the backend services, verify that:
-
-- MySQL is running and the required databases exist.
-- Database connection properties are correct.
-- RabbitMQ is available if a service depends on it.
-- Eureka is reachable by the services that register with it.
-- The Config Server can access the configured property sources.
-- Gateway routes match the target service names and paths.
-- Frontend API URLs point to the correct backend endpoint.
-
-Keep credentials and secrets out of version control.
-
-### 5. Build the Backend
-
-Build a service from its directory, where its `pom.xml` is located:
-
-```bash
-mvn clean package
-```
-
-If the root `pom.xml` defines all backend services as Maven modules, you can instead build from the root:
-
-```bash
-mvn clean package
-```
-
-Use the build configuration that matches the repository's actual Maven structure.
-
-### 6. Start the Services
-
-A typical startup sequence is:
-
-1. MySQL and RabbitMQ.
-2. Eureka Server.
-3. Config Server.
-4. Backend business services.
-5. API Gateway.
-6. Angular frontend.
-
-The exact order depends on the configured health checks, service dependencies, retry behavior, and Compose setup.
+- **Frontend:** `http://192.168.1.14:4200` (or `http://localhost:4200`)
+- **API Gateway:** `http://192.168.1.14:8080`
+- **Eureka Dashboard:** `http://192.168.1.14:8761`
+- **Grafana (Logs & Traces):** `http://192.168.1.14:3001` (`admin` / `admin`, dashboard JSON in `grafana/airlink-logs-dashboard.json`)
+- **RabbitMQ Management:** `http://192.168.1.14:15672` (`guest` / `guest`)
+- **Seeded Admin Login:** `admin@example.com` / `Password123`
 
 ## 🧪 API Testing
 
