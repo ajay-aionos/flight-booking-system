@@ -1,0 +1,13 @@
+target/
+**/target/
+
+.classpath
+.project
+.settings/
+
+*.class
+
+.env
+.angular/
+node_modules/
+logs/
