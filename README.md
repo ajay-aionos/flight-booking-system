@@ -288,6 +288,8 @@ These commands depend on the service names and definitions in the Compose file. 
 
 Start MySQL (`3307`), RabbitMQ (`5672` / `15672`), and optionally Grafana LGTM (`3001` / `4317` / `4318`):
 
+Grafana - user name and password is admin / admin123
+
 ```bash
 # MySQL (port 3307, root password: BOOMI)
 docker run -d --name airlink-mysql -p 3307:3306 -e MYSQL_ROOT_PASSWORD=BOOMI mysql:8.0 --default-authentication-plugin=mysql_native_password
