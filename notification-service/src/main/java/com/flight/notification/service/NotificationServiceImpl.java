@@ -34,10 +34,10 @@ public class NotificationServiceImpl implements NotificationService {
     @Autowired
     private PdfInvoiceGenerator pdfInvoiceGenerator;
 
-    @org.springframework.beans.factory.annotation.Value("${spring.mail.username:sindhusakthi41@gmail.com}")
+    @org.springframework.beans.factory.annotation.Value("${spring.mail.username:ajaywebexpert1@gmail.com}")
     private String fromEmail;
 
-    @org.springframework.beans.factory.annotation.Value("${app.default-notification-email:sindhusakthi41@gmail.com}")
+    @org.springframework.beans.factory.annotation.Value("${app.default-notification-email:ajaywebexpert1@gmail.com}")
     private String defaultEmail;
 
     // Strict allowed email events set as requested

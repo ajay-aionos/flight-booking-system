@@ -41,7 +41,7 @@ export class NotificationService {
   private http = inject(HttpClient);
   private apiUrl = `${environment.apiUrl}/notifications`;
   private directUrl = environment.notificationDirectUrl;
-  private defaultEmail = 'sindhusakthi41@gmail.com';
+  private defaultEmail = 'ajaywebexpert1@gmail.com';
 
   private preparePayload(payload: NotificationEventPayload): NotificationEventPayload {
     return {

@@ -19,6 +19,7 @@ import com.flight.booking.repository.BookingRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +35,9 @@ import java.util.stream.Collectors;
 public class BookingServiceImpl implements BookingService {
 
     private static final Logger logger = LoggerFactory.getLogger(BookingServiceImpl.class);
+
+    @Value("${notification.service.url:http://localhost:8089/api/notifications}")
+    private String notificationServiceUrl;
 
     @Autowired
     private BookingRepository bookingRepository;
@@ -346,7 +350,7 @@ public class BookingServiceImpl implements BookingService {
             notifPayload.put("bookingId", updated.getId());
             notifPayload.put("bookingReference", updated.getBookingReference());
             notifPayload.put("customerName", updated.getPassengerName() != null ? updated.getPassengerName() : "Sindhu Sakthivel");
-            notifPayload.put("recipient", (updated.getPassengerEmail() != null && !updated.getPassengerEmail().isEmpty()) ? updated.getPassengerEmail() : "sindhusakthi41@gmail.com");
+            notifPayload.put("recipient", (updated.getPassengerEmail() != null && !updated.getPassengerEmail().isEmpty()) ? updated.getPassengerEmail() : "ajaywebexpert1@gmail.com");
             notifPayload.put("flightId", updated.getFlightId());
             notifPayload.put("flightNumber", flightNumber);
             notifPayload.put("flightName", airline);
@@ -366,7 +370,7 @@ public class BookingServiceImpl implements BookingService {
             org.springframework.http.HttpHeaders headers = new org.springframework.http.HttpHeaders();
             headers.setContentType(org.springframework.http.MediaType.APPLICATION_JSON);
             org.springframework.http.HttpEntity<java.util.Map<String, Object>> entity = new org.springframework.http.HttpEntity<>(notifPayload, headers);
-            rt.postForEntity("http://localhost:8089/api/notifications/reschedule", entity, String.class);
+            rt.postForEntity(notificationServiceUrl + "/reschedule", entity, String.class);
             logger.info("Direct HTTP notification sent to notification-service for rescheduling booking {}", updated.getBookingReference());
         } catch (Exception e) {
             logger.warn("Could not dispatch reschedule notification via HTTP: {}", e.getMessage());

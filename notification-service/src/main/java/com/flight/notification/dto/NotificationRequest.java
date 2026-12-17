@@ -9,7 +9,7 @@ public class NotificationRequest {
     private String notificationType = "EMAIL"; // EMAIL, SMS, PUSH
 
     @JsonAlias({"recipientEmail", "email", "to"})
-    private String recipient = "sindhusakthi41@gmail.com";
+    private String recipient = "ajaywebexpert1@gmail.com";
 
     private String subject;
 

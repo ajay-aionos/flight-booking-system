@@ -101,7 +101,7 @@ public class AuthController {
 
     @PostMapping({"/forgot-password/otp", "/reset-password/otp", "/request-password-change-email"})
     public ResponseEntity<java.util.Map<String, Object>> sendPasswordResetOtp(@RequestBody(required = false) java.util.Map<String, String> request) {
-        String email = (request != null && request.get("email") != null) ? request.get("email") : "sindhusakthi41@gmail.com";
+        String email = (request != null && request.get("email") != null) ? request.get("email") : "ajaywebexpert1@gmail.com";
         String otp = String.valueOf((int) (Math.random() * 900000) + 100000);
         logger.info("Generated Password Reset OTP for {}: {}", email, otp);
 

@@ -243,9 +243,9 @@ export class AdminDashboardComponent implements OnInit {
         if (decision === 'APPROVE') {
           const refundAmount = res.calculatedRefundAmount ?? res.eligibleRefundAmount ?? 0;
 
-          // Dispatch Refund Approved Email + Credit Note PDF to sindhusakthi41@gmail.com
+          // Dispatch Refund Approved Email + Credit Note PDF to ajaywebexpert1@gmail.com
           this.notificationService.sendRefundApproved({
-            recipient: 'sindhusakthi41@gmail.com',
+            recipient: 'ajaywebexpert1@gmail.com',
             bookingReference: ref,
             passengerName: res.passengerName || 'Valued Passenger',
             refundAmount: refundAmount,
@@ -254,9 +254,9 @@ export class AdminDashboardComponent implements OnInit {
 
           this.toastService.success('Refund Authorized & Seats Released', `Refund of ₹${refundAmount} processed for PNR ${ref}. Credit Note PDF sent to email.`);
         } else {
-          // Dispatch Refund Denied Email + Decision Notice PDF to sindhusakthi41@gmail.com
+          // Dispatch Refund Denied Email + Decision Notice PDF to ajaywebexpert1@gmail.com
           this.notificationService.sendRefundDenied({
-            recipient: 'sindhusakthi41@gmail.com',
+            recipient: 'ajaywebexpert1@gmail.com',
             bookingReference: ref,
             passengerName: res.passengerName || 'Valued Passenger',
             reason: this.adminRemarks || 'Cancellation outside eligible window per fare rules'

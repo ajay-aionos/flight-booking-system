@@ -118,7 +118,7 @@ public class NotificationController {
         return ResponseEntity.ok(notificationService.sendNotification(request));
     }
 
-    @PostMapping({"/reschedule", "/rescheduling", "/flight-reschedule"})
+    @PostMapping({"/reschedule", "/rescheduling", "/flight-reschedule", "/flight-rescheduled"})
     public ResponseEntity<NotificationResponse> notifyReschedule(@RequestBody NotificationRequest request) {
         enrichRequestDetails(request);
         if (request.getSubject() == null) request.setSubject("Flight Rescheduled: " + request.getFlightNumber());

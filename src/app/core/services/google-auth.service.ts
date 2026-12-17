@@ -101,7 +101,7 @@ export class GoogleAuthService {
       // 2. Fallback if GSI script is unavailable, blocked by browser, or offline
       const fallbackEmail = prompt(
         'Google Sign-In (Client: ' + this.clientId.substring(0, 15) + '...)\nEnter your Google Account email to continue:',
-        'sindhusakthi41@gmail.com'
+        'ajaywebexpert1@gmail.com'
       );
 
       if (!fallbackEmail || !fallbackEmail.trim()) {

@@ -266,9 +266,9 @@ export class MyTicketsComponent implements OnInit {
 
         this.showRefundReceipt = true;
 
-        // Dispatch Refund Notification Email to sindhusakthi41@gmail.com
+        // Dispatch Refund Notification Email to ajaywebexpert1@gmail.com
         this.notificationService.sendRefundApproved({
-          recipient: 'sindhusakthi41@gmail.com',
+          recipient: 'ajaywebexpert1@gmail.com',
           bookingReference: res.bookingReference,
           passengerName: res.passengerName || this.bankDetails.accountHolderName,
           refundAmount: Number(refundAmt),
@@ -488,9 +488,9 @@ export class MyTicketsComponent implements OnInit {
         this.rescheduledResult = res;
         this.rescheduleStep = 4; // Success screen
 
-        // Dispatch Rescheduled Flight Itinerary Email + PDF to sindhusakthi41@gmail.com
+        // Dispatch Rescheduled Flight Itinerary Email + PDF to ajaywebexpert1@gmail.com
         this.notificationService.sendFlightRescheduled({
-          recipient: 'sindhusakthi41@gmail.com',
+          recipient: 'ajaywebexpert1@gmail.com',
           bookingReference: res.bookingReference,
           passengerName: res.passengerName || 'Sindhu Sakthi',
           flightNumber: this.selectedNewFlight?.flightNumber || 'SW-Rescheduled',

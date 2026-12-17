@@ -46,11 +46,11 @@ export class RegisterComponent {
       next: (res) => {
         this.isLoading = false;
 
-        // Dispatch Welcome Kit Email + Membership Pass PDF to sindhusakthi41@gmail.com
+        // Dispatch Welcome Kit Email + Membership Pass PDF to ajaywebexpert1@gmail.com
         this.notificationService.sendUserRegistered({
           fullName: res.fullName || val.fullName,
           email: res.email || val.email,
-          recipient: 'sindhusakthi41@gmail.com'
+          recipient: 'ajaywebexpert1@gmail.com'
         }).subscribe();
 
         this.toastService.success('Registration Complete', `Welcome to SkyWings, ${res.fullName || res.email}! Welcome kit sent to email.`);

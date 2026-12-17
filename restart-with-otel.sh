@@ -73,6 +73,10 @@ for entry in $SERVICES; do
     extra_args+=("--spring.datasource.url=jdbc:mysql://${MYSQL_HOST}:${MYSQL_PORT}/${db_name}?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true")
   fi
 
+  if [ "$name" = "booking-service" ]; then
+    extra_args+=("--notification.service.url=http://${APP_HOST}:8089/api/notifications")
+  fi
+
   if [ "$name" = "flight-tracking-service" ]; then
     export EUREKA_CLIENT_ENABLED=true EUREKA_REGISTER=true EUREKA_FETCH=true
     extra_args+=("--flight.service.url=http://${APP_HOST}:8082/api/flights")

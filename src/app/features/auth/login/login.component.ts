@@ -29,7 +29,7 @@ export class LoginComponent implements OnInit {
   // Forgot Password / OTP Modal State
   public showForgotModal = false;
   public forgotStep: 1 | 2 | 3 = 1;
-  public forgotEmail = 'sindhusakthi41@gmail.com';
+  public forgotEmail = 'ajaywebexpert1@gmail.com';
   public otpToken = '';
   public newPassword = '';
   public isSendingOtp = false;

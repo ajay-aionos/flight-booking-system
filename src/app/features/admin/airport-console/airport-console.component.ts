@@ -132,7 +132,7 @@ export class AirportConsoleComponent implements OnInit {
     if (!this.selectedFlight || this.delayMinutes <= 0) return;
 
     this.notificationService.sendFlightDelayed({
-      recipient: 'sindhusakthi41@gmail.com',
+      recipient: 'ajaywebexpert1@gmail.com',
       flightNumber: this.selectedFlight.flightNumber,
       source: this.selectedFlight.source,
       destination: this.selectedFlight.destination,

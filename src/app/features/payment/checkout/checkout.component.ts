@@ -127,7 +127,7 @@ export class CheckoutComponent implements OnInit {
 
         // Dispatch Confirmation Email + E-Ticket PDF and Tax Invoice PDF
         const passengerName = this.booking?.passengerName || user?.fullName || 'Sindhu Sakthi';
-        const passengerEmail = this.booking?.passengerEmail || user?.email || 'sindhusakthi41@gmail.com';
+        const passengerEmail = this.booking?.passengerEmail || user?.email || 'ajaywebexpert1@gmail.com';
 
         this.notificationService.sendBookingConfirmed({
           recipient: passengerEmail,
